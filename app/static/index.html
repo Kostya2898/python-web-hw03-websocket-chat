@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Чат</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <section id="auth" class="auth">
+        <div class="card">
+            <h1>Чат</h1>
+            <div class="tabs">
+                <button type="button" class="tab active" data-tab="login">Вхід</button>
+                <button type="button" class="tab" data-tab="register">Реєстрація</button>
+            </div>
+
+            <form id="login-form" class="form">
+                <label>Нік <input name="username" required autocomplete="username"></label>
+                <label>Пароль <input name="password" type="password" required autocomplete="current-password"></label>
+                <button type="submit">Увійти</button>
+            </form>
+
+            <form id="register-form" class="form hidden">
+                <label>Нік (латиницею) <input name="username" required minlength="3" maxlength="30" pattern="[A-Za-z0-9_]+"></label>
+                <label>Ім'я в чаті <input name="display_name" required minlength="2" maxlength="60"></label>
+                <label>Пароль <input name="password" type="password" required minlength="6" autocomplete="new-password"></label>
+                <button type="submit">Зареєструватися</button>
+            </form>
+
+            <p id="auth-error" class="auth-error"></p>
+        </div>
+    </section>
+
+    <section id="chat" class="chat hidden">
+        <header class="chat-header">
+            <div>
+                <strong id="me-name"></strong>
+                <span id="me-role" class="badge"></span>
+            </div>
+            <div class="header-right">
+                <span id="status" class="status offline">офлайн</span>
+                <button type="button" id="reconnect" class="ghost hidden">Підключитись</button>
+                <button type="button" id="logout" class="ghost">Вийти</button>
+            </div>
+        </header>
+
+        <div class="chat-body">
+            <aside class="users">
+                <h2>Онлайн <span id="users-count">0</span></h2>
+                <ul id="users-list"></ul>
+                <p class="hint">Команди: <code>/help</code></p>
+            </aside>
+
+            <main class="messages-wrap">
+                <ul id="messages" class="messages"></ul>
+                <form id="message-form" class="message-form">
+                    <input id="message-input" autocomplete="off" maxlength="1000" placeholder="Напишіть повідомлення або команду…">
+                    <button type="submit">Надіслати</button>
+                </form>
+            </main>
+        </div>
+    </section>
+
+    <script src="/static/chat.js"></script>
+</body>
+</html>
